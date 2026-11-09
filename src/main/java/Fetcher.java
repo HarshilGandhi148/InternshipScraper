@@ -7,8 +7,8 @@ import java.time.Duration;
 
 public class Fetcher {
     //CONSTANTS
-    private final int CLIENT_TIMEOUT = 5;
-    private final int DOWNLOAD_TIMEOUT = 60;    
+    private static final int CLIENT_TIMEOUT = 5;
+    private static final int DOWNLOAD_TIMEOUT = 60;    
 
     //this is the specific path to the internships listings
     private static final String LISTINGS_URL = "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json";
