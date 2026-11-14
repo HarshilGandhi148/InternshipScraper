@@ -1,0 +1,18 @@
+# Instructions for filters:
+# - Be specific in keywords (ex: Software Engineer Intern, NOT Intern)
+# - Each keyword is its own line
+# - Update Term to reflect the season you are applying for
+# - Degree options: Bachelor's, Master's, PhD, MBA
+# - Do NOT change the order of sections (keywords MUST be last)
+
+Term: Summer 2027
+Degree: Bachelor's, Master's
+
+Keywords:
+software engineer
+software engineering
+swe
+frontend
+backend
+machine learning
+quant
