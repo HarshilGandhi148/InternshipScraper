@@ -1,6 +1,5 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 
 import com.google.gson.Gson;
@@ -13,13 +12,14 @@ public class Main {
         Fetcher fetcher = new Fetcher();
 
         try {
+            //load all filters
             Filters filters = new Filters();
             filters.load(Path.of("data", "filters.txt"));
             System.out.println(filters.getTerm() + " | " + filters.getDegrees() + " | " + filters.getKeywords());
 
             String json = fetcher.fetchListings();
 
-            //publish to data folder
+            //publish to data folder (for reference)
             Path outFile = Path.of("data", "listings.json");
             Files.writeString(outFile, json);
 
@@ -29,8 +29,13 @@ public class Main {
                 date_posted, url, locations, company_url, is_visible, sponsorship, degrees
             */
 
-            //parse the listings into a list using GSON, filter only active & visible listings
-            List<Listing> activeListings = filterActive(parseListings(json));
+            //parse the listings into a list using GSON, then apply all filters (active, term, degree, keywords)
+            List<Listing> listings = filters.apply(parseListings(json));
+            System.out.println("Matches: " + listings.size());
+            for (Listing l : listings) {
+                System.out.println(l.getCompanyName() + " | " + l.getTitle());
+            }
+
         } catch (Exception e) {
             System.err.println("Error: " + e);
             System.exit(1);
@@ -44,18 +49,5 @@ public class Main {
         List<Listing> listings = gson.fromJson(json, listType);
 
         return listings;
-    }
-
-    //keeps only listings that are currently open and shown on Simplify
-    public static List<Listing> filterActive(List<Listing> listings) {
-        List<Listing> activeListings = new ArrayList<>();
-
-        for (Listing l : listings) {
-            if (l.isActive() && l.isVisible()) {
-                activeListings.add(l);
-            }
-        }
-
-        return activeListings;
     }
 }

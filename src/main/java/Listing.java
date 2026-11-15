@@ -12,6 +12,7 @@ public class Listing {
     private boolean active;
     private boolean is_visible;
     private long date_posted;
+    private List<String> degrees;
 
     public String getId() {
         return id;
@@ -47,5 +48,9 @@ public class Listing {
 
     public long getDatePosted() {
         return date_posted;
+    }
+
+    public List<String> getDegrees() {
+        return degrees;
     }
 }
