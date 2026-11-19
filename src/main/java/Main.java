@@ -1,5 +1,6 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.google.gson.Gson;
@@ -15,7 +16,11 @@ public class Main {
             //load all filters
             Filters filters = new Filters();
             filters.load(Path.of("data", "filters.txt"));
-            System.out.println(filters.getTerm() + " | " + filters.getDegrees() + " | " + filters.getKeywords());
+
+            //load seen internships
+            SeenListings seen = new SeenListings(Path.of("data", "seen.txt"));
+            seen.load();
+            System.out.println("First run: " + seen.isFirstRun() + " | Seen: " + seen.size());
 
             String json = fetcher.fetchListings();
 
@@ -30,11 +35,28 @@ public class Main {
             */
 
             //parse the listings into a list using GSON, then apply all filters (active, term, degree, keywords)
-            List<Listing> listings = filters.apply(parseListings(json));
-            System.out.println("Matches: " + listings.size());
-            for (Listing l : listings) {
-                System.out.println(l.getCompanyName() + " | " + l.getTitle());
+            List<Listing> filteredListings = filters.apply(parseListings(json));
+            
+            List<Listing> unseen = new ArrayList<>();
+            for (Listing l : filteredListings) {
+                if (!seen.contains(l.getId())) {
+                    unseen.add(l);
+                }
             }
+            System.out.println("New matches: " + unseen.size());
+
+            //TODO: add notifications here
+
+            //mark all new internships as seen
+            for (Listing l : unseen) {
+                seen.add(l.getId());
+            }
+            
+            if (!unseen.isEmpty()) {
+                seen.save();
+            }
+
+
 
         } catch (Exception e) {
             System.err.println("Error: " + e);
