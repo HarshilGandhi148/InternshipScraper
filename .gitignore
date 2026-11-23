@@ -1,3 +1,4 @@
 data/listings.json
 data/seen.txt
 target/
+.vscode

@@ -13,6 +13,13 @@ public class Main {
         Fetcher fetcher = new Fetcher();
 
         try {
+            //get ntfy topic from the env variable (for security)
+            String topic = System.getenv("NTFY_TOPIC");
+            if (topic == null || topic.isBlank()) {
+                throw new IllegalStateException("No NTFY_TOPIC set");
+            }
+            Notifier notifier = new Notifier(topic);
+
             //load all filters
             Filters filters = new Filters();
             filters.load(Path.of("data", "filters.txt"));
@@ -45,18 +52,25 @@ public class Main {
             }
             System.out.println("New matches: " + unseen.size());
 
-            //TODO: add notifications here
+            //send notifications
+            if (seen.isFirstRun()) {
+                notifier.sendBaseline(unseen.size()); //first run
+            } else if (unseen.size() > Notifier.getSummaryLimit()) {
+                notifier.sendSummary(unseen); //send summary noti
+            } else {
+                for (Listing l : unseen) {
+                    notifier.sendListing(l); //one noti each
+                }
+            }
 
             //mark all new internships as seen
             for (Listing l : unseen) {
                 seen.add(l.getId());
             }
-            
+
             if (!unseen.isEmpty()) {
                 seen.save();
             }
-
-
 
         } catch (Exception e) {
             System.err.println("Error: " + e);
