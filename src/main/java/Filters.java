@@ -68,6 +68,7 @@ public class Filters {
         return keywords;
     }
 
+    //applies the 4 filters per listing
     public List<Listing> apply(List<Listing> listings) {
         List<Listing> result = filterActive(listings);
         result = filterByTerm(result);
