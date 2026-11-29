@@ -5,7 +5,7 @@ name: Internship Scraper
 on:
   #run every 30 minutes (same syntax as cron)
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '12,42 * * * *' 
 
   #adds a button on the Actions tab
   workflow_dispatch:
