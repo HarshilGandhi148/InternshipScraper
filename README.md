@@ -30,23 +30,23 @@ Build a Java program that periodically pull internship listings from this GitHub
 3. Open the app and **allow notifications** when your phone asks (it is very important you allow notifications)
 
 ### Step 2: Choose a secret notification name
-Your notifications are sent to a **topic**, which is just a name you make up. Anyone who knows this name can see your notifications, so make it hard to guess.
+Your notifications are sent to a **topic**, which is just a name you can make up. Since this topic doesn't have passcode protection, make it hard to guess.
 
 Recommended: Use your name plus some random letters and numbers, with no spaces.
 
-> Example: `alex-internships-k8r3`
+> Example: `john-internships-k8r3`
 
-**Write it down.** You'll need to use this later.
+**Write it down.** You'll need to use this later in the process.
 
 ### Step 3: Subscribe to your topic
 1. In the ntfy app, tap the **+** button.
 2. Type your topic name **exactly** as you wrote it down.
 3. Tap **Subscribe**.
 
-#### Test it (optional, but recommended)
+#### Test it (this is optional, but recommended)
 This checks that notifications reach your phone before you set anything else up.
 
-1. On a computer, open **Terminal**
+1. On a computer, open a **Terminal**
 2. Type this, replacing `your-topic-name` with your topic, and press **Enter**:
    ```
    curl -d "test" ntfy.sh/your-topic-name
@@ -71,7 +71,7 @@ You now have your own copy of the project under your GitHub account. **Do the re
    | Setting | What to put | Example |
    |---|---|---|
    | **Term** | The season you're applying for | `Summer 2027` |
-   | **Degree** | Your degree, or several separated by commas. Options: Bachelor's, Master's, PhD, MBA | `Bachelor's` |
+   | **Degree** | Your degree, or several (separated by commas). Options: Bachelor's, Master's, PhD, MBA | `Bachelor's` |
    | **Keywords** | Job title words you're interested in, **one per line** | `software engineer`<br>`data analyst` |
 
    Keywords must stay at the **bottom** of the file.
@@ -105,8 +105,8 @@ From now on, it checks for new internships **every 30 minutes** and notifies you
 | Notification | What it means |
 |---|---|
 | **Company: Job Title** | One new internship. Click it to open the application directly. |
-| **"___ new internships"** | More than 10 new internships at within past 30 minutes, shown as one summary. Click it to see the full internship list. |
-| **"Now tracking ___ internships"** | The scraper just started (or restarted). You should only get this once. |
+| **"[X] new internships"** | More than 10 new internships at within past 30 minutes, shown as one summary. Click it to see the full internship list. |
+| **"Now tracking [X] internships"** | The scraper just started (or restarted). You should only get this once. |
 
 ### Changing your settings later
 Edit **filters.txt** again (Step 5). The new settings apply on the next check (30 minutes).
@@ -120,6 +120,34 @@ To turn it back on, do the same and choose **Enable workflow**.
 
 ### Troubleshooting
 - **No notification after Step 7:** check that your topic name is exactly the same in the ntfy app and in Step 6. It is case-sensitive. Use Step 3 to check your topic.
+
+## Example
+
+### Input
+`data/filters.txt`:
+```
+Term: Summer 2027
+Degree: Bachelor's, Master's
+Keywords:
+software engineer
+software engineering
+swe
+frontend
+backend
+machine learning
+quant
+```
+
+### Output
+Program log from a run:
+```
+First run: false | Seen: 669
+New matches: 3
+```
+
+The scraper fetched ~17,700 listings, kept the active ones matching Summer 2027, a Bachelor's/Master's degree, and at least one keyword, then skipped the ones it had already seen. There were 3 new matches, and each one was sent as a push notification with the company, job title, and location. Clicking a notification opens the application page.
+
+<img src="docs/Output.jpg" width="400" alt="Three ntfy push notifications for new Software Engineer internships at DwyerOmega, Illinois Tool Works, and Coinbase">
 
 ## Roadmap
 
