@@ -2,6 +2,8 @@
 
 A Java program that scrapes intership listings from https://github.com/SimplifyJobs/Summer2027-Internships and notifies a user whenever a new internship drops
 
+### Video Demo: https://youtu.be/NFB_l0lGJRI
+
 ## The Problem
 Recently, as recruiting season has picked up, it has become harder and harder to keep track of what internships come out everyday and when they do. As applications are all rolling, applying early is key, but there is no way to notify one of when these internships are released.
 
@@ -165,7 +167,6 @@ The scraper fetched ~17,700 listings, kept the active ones matching Summer 2027,
 - [x] Run using GitHub Actions so it works even when computer is off
 - [x] Merge multiple listings in one notification
 - [ ] Extra filters such as location, graduation date restrictions, and sponsorship needed
-
 
 ## Author
 
