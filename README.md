@@ -6,7 +6,7 @@ A Java program that scrapes intership listings from https://github.com/SimplifyJ
 Recently, as recruiting season has picked up, it has become harder and harder to keep track of what internships come out everyday and when they do. As applications are all rolling, applying early is key, but there is no way to notify one of when these internships are released.
 
 ## How it Works
-Build a Java program that periodically pull internship listings from this GitHub repo: https://github.com/SimplifyJobs/Summer2027-Internships and filters them based on custom keywords. Whenever a new relevant listing drops, the progam will send a push notification of its details. This program uses Github Actions to schedule the program ot run every 30 minutes
+Build a Java program that periodically pull internship listings from this GitHub repo: https://github.com/SimplifyJobs/Summer2027-Internships and filters them based on custom keywords. Whenever a new relevant listing drops, the progam will send a push notification of its details. This program uses Github Actions to schedule the program to run every 30 minutes
 
 ![System Diagram](docs/System%20Diagram%20-%20Harshil%20Gandhi.png)
 
