@@ -25,7 +25,7 @@ public class Notifier {
     public Notifier(String topic) {
         this.topic = topic;
         
-        //creates the client with a timeout of 5 seconds
+        //creates the client with a timeout of 10 seconds
         //in the constructor as it only needs to be created onces
         client = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(CLIENT_TIMEOUT))

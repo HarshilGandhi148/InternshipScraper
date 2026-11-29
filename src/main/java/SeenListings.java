@@ -14,7 +14,7 @@ public class SeenListings {
         this.file = file;
     }
 
-    //reads seen.txt into the set, if the file doesn't exist, this is the first run and we load all internships
+    //reads seen.txt into the set, if the file doesn't exist, this is the first run
     public void load() throws IOException {
         if (!Files.exists(file)) {
             firstRun = true;

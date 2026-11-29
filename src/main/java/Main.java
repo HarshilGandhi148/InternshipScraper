@@ -68,7 +68,7 @@ public class Main {
                 seen.add(l.getId());
             }
 
-            if (!unseen.isEmpty()) {
+            if (!unseen.isEmpty() || seen.isFirstRun()) {
                 seen.save();
             }
 
