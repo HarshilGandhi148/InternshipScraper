@@ -10,12 +10,6 @@ on:
   #adds a button on the Actions tab
   workflow_dispatch:
 
-  #TEMPORARY: run on every push to this branch so I can test before merging
-  #remove these 3 lines before merging into main
-  push:
-    branches:
-      - Github-Actions
-
 jobs:
   scrape:
     runs-on: ubuntu-latest
