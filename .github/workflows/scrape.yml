@@ -1,0 +1,40 @@
+#runs the Internship Scraper on GitHub's servers every 30 minutes.
+#used these docs: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+
+name: Internship Scraper
+on:
+  #run every 30 minutes (same syntax as cron)
+  schedule:
+    - cron: '*/30 * * * *'
+
+  #adds a button on the Actions tab
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      #download my code onto GitHub's machine
+      - uses: actions/checkout@v7
+
+      #install Java 25 (keep consistency)
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      #get seen.txt from the last run, and save it again when this run finishes
+      - uses: actions/cache@v6
+        with:
+          path: data/seen.txt
+          key: seen-${{ github.run_id }}
+          restore-keys: seen-
+
+      #compile code
+      - run: mvn -q compile
+
+      #run Main (same as run.sh)
+      #NTFY_TOPIC comes from the repo's secrets now
+      - run: java -cp target/classes:$HOME/.m2/repository/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar Main
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
